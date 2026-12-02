@@ -1,0 +1,9 @@
+{
+  "description": null,
+  "projectCode": "${project.code}",
+  "releaseState": "OFFLINE",
+  "globalParams": "[]",
+  "warningGroupId": -1,
+  "timeout": 0,
+  "executionType": "PARALLEL"
+}

@@ -1,0 +1,36 @@
+{
+	"folders": [
+		{
+			"path": "."
+		}
+	],
+	"settings": {
+		"debug.allowBreakpointsEverywhere": true,
+		"debug.console.acceptSuggestionOnEnter": "on",
+		"debug.console.collapseIdenticalLines": false,
+		"python.debugging.autoReload": true
+	},
+	"launch": {
+		"version": "0.2.0",
+		"configurations": [
+			{
+				"name": "Python: 当前文件",
+				"type": "debugpy",
+				"request": "launch",
+				"program": "${file}",
+				"env": {"PYTHONPATH": "${workspaceFolder}"},
+				"console": "integratedTerminal"
+			},
+			{
+				"n		{
+				"name": "Python: 带参数当前文件",
+				"type": "debugpy",
+				"request": "launch",
+				"program": "${file}",
+				"env": {"PYTHONPATH": "${workspaceFolder}"},
+				"console": "integratedTerminal",
+				"args": "${command:pickArgs}"
+				}
+				],
+				},
+}

@@ -1,0 +1,6 @@
+# 项目级源配置：公开仓库统一走公共 PyPI（项目级在多级合并时排最前，锁内 URL 钉在公共源）。
+# 换源 / 调序后必须重跑 `uv lock`（锁内 URL 随源改写，锁文件 diff 属换源正常现象）。
+[[index]]
+name = "pypi"
+url = "https://pypi.org/simple/"
+default = true

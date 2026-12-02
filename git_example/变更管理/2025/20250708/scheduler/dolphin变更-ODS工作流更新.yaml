@@ -1,0 +1,26 @@
+projects:
+  - name: example-dw
+    workflows:
+      - name: ODS-工作流-示例
+        operation: 更新
+        params:
+          description: 示例：更新工作流
+          releaseState: OFFLINE
+        tasks:
+          # - name: sh-ODS-example-begin
+          #   operation: 新增
+          #   params:
+          #     taskType: SHELL
+          #     description: 示例：新增 SHELL 任务
+          - name: st-ODS.example_table_001-p1
+            operation: 更新
+            params:
+              taskType: SEATUNNEL
+              # taskParams:
+                # rawScript: '@code\scheduler\${project.name}\${workflow.name}\${name}.conf'
+          - name: st-ODS.example_table_002-p2
+            operation: 更新
+            params:
+              taskType: SEATUNNEL
+              # taskParams:
+                # rawScript: '@code\scheduler\${project.name}\${workflow.name}\${name}.conf'

@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dolphin-config"
+version = "0.1.1"
+description = "DolphinScheduler 调度对象批量管理：按 YAML 配置管理项目 / 工作流 / 任务"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+classifiers = [
+    "Programming Language :: Python :: 3",
+]
+dependencies = ["PyYAML>=6.0.2", "requests>=2.32.4"]
+
+[project.urls]
+Homepage = "https://github.com/jalousiex/py-dolphin_config"
+Repository = "https://github.com/jalousiex/py-dolphin_config"
+
+[project.scripts]
+dolphin-config = "dolphin_config.cli.main:main"
+dolphin-backup-workflows = "dolphin_config.cli.backup_workflows:main"
+dolphin-delete-task-no-wf = "dolphin_config.cli.delete_task_no_wf:main"
+dolphin-clean-task-dup-deps = "dolphin_config.cli.clean_task_dup_deps:main"
+dolphin-user-auth = "dolphin_config.cli.user_auth:main"
+dolphin-sync-resources = "dolphin_config.cli.sync_resources:main"
+dolphin-export-maps = "dolphin_config.cli.export_maps:main"
+
+[tool.setuptools.packages.find]
+# 限定扫描范围：避免把 git_example/、根 config/（运行期数据）、logs/ 误当包发现。
+# 三者的历史形态是顶层 api/ config/ utils/，若这里放宽，wheel 会重新污染 site-packages 的通用名。
+include = ["dolphin_config*"]
+
+[tool.setuptools.package-data]
+# 模板是运行期要读的包数据（get_template：工作目录优先 → 回退到包内）。
+# 缺了它，装完任何工作目录里模板都会静默返回 {}，任务参数悄悄退化成只剩默认值。
+"dolphin_config.config" = ["template/*"]

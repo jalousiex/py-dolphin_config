@@ -1,0 +1,23 @@
+﻿# Python
+__pycache__/
+
+# IDE
+.*/
+!.vscode/
+!.claude/
+!.github/
+# 本机开发过程，不入库
+.claude/plan/
+# 本机内网信息（不公开）
+/内网信息.md
+# 运行时数据
+.claude/settings.local.json
+/.*.jsonc
+
+# Build
+build/
+dist/
+*.egg-info/
+
+# Job Output
+output/

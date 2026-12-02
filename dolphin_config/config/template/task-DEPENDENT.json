@@ -1,0 +1,38 @@
+{
+  "taskType": "DEPENDENT",
+  "flag": "YES",
+  "isCache": "NO",
+  "description": null,
+  "taskPriority": "MEDIUM",
+  "workerGroup": "default",
+  "environmentCode": -1,
+  "taskGroupId": null,
+  "taskGroupPriority": null,
+  "failRetryInterval": 1,
+  "failRetryTimes": 0,
+  "taskExecuteType": "BATCH",
+  "taskParams": {
+    "dependence": {
+      "checkInterval": 10,
+      "failurePolicy": "DEPENDENT_FAILURE_FAILURE",
+      "relation": "AND",
+      "dependTaskList": [
+        {
+          "relation": "AND",
+          "dependItemList": [
+            {
+              "dependentType": "DEPENDENT_ON_WORKFLOW",
+              "projectCode": "${project.code}",
+              "definitionCode": -1,
+              "depTaskCode": -1,
+              "cycle": "day",
+              "dateValue": "today",
+              "parameterPassing": false,
+              "state": null
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

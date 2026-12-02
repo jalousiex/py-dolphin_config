@@ -1,0 +1,21 @@
+projects:
+  - name: example-dw
+    workflows:
+      - name: DWS-工作流-示例
+        operation: 查询 # 不更新属性
+        tasks:
+          - name: dep-example-ods
+            operation: 新增
+            params:
+              taskType: DEPENDENT
+              description: 默认新增同项目工作流的空配置，请手工调整。
+          - name:
+            - DWS.example_table_1
+            - DWS.example_table_2
+            operation: 新增
+            upstreamTasks: dep-example-ods
+            params:
+              taskType: SQL
+              # taskParams:
+                # datasource: ${api.get_map_code("datasource_map", "example_ds")}
+                # sql: '@code\\database\\example_schema\\4initial_dml\\${name}.sql'

@@ -1,0 +1,18 @@
+{
+  "taskType": "PYTHON",
+  "flag": "YES",
+  "isCache": "NO",
+  "description": null,
+  "taskPriority": "MEDIUM",
+  "workerGroup": "default",
+  "environmentCode": -1,
+  "failRetryInterval": 1,
+  "failRetryTimes": 0,
+  "taskExecuteType": "BATCH",
+  "taskParams": {
+    "localParams": [],
+    "resourceList": [],
+    "rawScript": "#"
+  },
+  "processTaskRelationList": []
+}

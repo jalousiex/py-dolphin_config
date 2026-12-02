@@ -1,0 +1,39 @@
+{
+    // 使用 IntelliSense 了解相关属性。
+    // 悬停以查看现有属性的描述。
+    // 欲了解更多信息，请访问: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "main 部署by环境",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "dolphin_config",
+            "console": "integratedTerminal",
+            "args": [
+                "-e", "${input:dolphinEnv}",
+                "-f",
+                "-c", "${input:dolphinConfig}"
+            ]
+        },
+    ],
+    "inputs": [
+        {
+            "id": "dolphinEnv",
+            "type": "pickString",
+            "description": "选择运行环境 (dev, tst, uat, prod)",
+            "default": "tst",
+            "options": [
+                "dev",
+                "tst",
+                "uat",
+                "prod"
+            ]
+        },
+        {
+            "id": "dolphinConfig",
+            "type": "promptString",
+            "description": "选择配置文件，相对路径或绝对路径，留空自动检测",
+        }
+    ]
+}

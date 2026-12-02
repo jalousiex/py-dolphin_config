@@ -1,0 +1,25 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			// 部署 = 源码直装进隔离 tool 环境（不再装 py 主解释器，也不再依赖 wheel 文件）。
+			// 用 `.` 而不是 wheel 路径：**不随版本号漂移**，升版本/改名都不用改本文件；
+			// 同版本必须带 --reinstall —— 不带 flag 时 uv 只重写 exe、不重装包。
+			"label": "部署：uv tool install（源码直装）",
+			"type": "process",
+			"command": "uv",
+			"args": [
+				"tool",
+				"install",
+				"--force",
+				"--reinstall",
+				"."
+			],
+			"options": {
+				"cwd": "${workspaceFolder}"
+			},
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

@@ -1,0 +1,22 @@
+{
+  "taskType": "SQL",
+  "flag": "YES",
+  "isCache": "NO",
+  "description": null,
+  "taskPriority": "MEDIUM",
+  "workerGroup": "default",
+  "environmentCode": -1,
+  "failRetryInterval": 1,
+  "failRetryTimes": 0,
+  "taskExecuteType": "BATCH",
+  "taskParams": {
+    "localParams": [],
+    "resourceList": [],
+    "sql": "--",
+    "type": "DORIS",
+    "datasource": -1,
+    "sqlType": "0",
+    "displayRows": 10
+  },
+  "processTaskRelationList": []
+}
