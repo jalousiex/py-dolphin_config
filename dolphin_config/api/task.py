@@ -2,6 +2,7 @@ import json
 
 from dolphin_config.api.dolphin_api import DolphinSchedulerAPI
 from dolphin_config.config.logger import get_logger
+from dolphin_config.config.settings import settings_path
 from dolphin_config.utils.dict_tools import deep_merge_dicts
 
 logger = get_logger(__name__)
@@ -170,6 +171,18 @@ class Task:
         taskType = self.definition.get("taskType")
         tip = f"{self.operation} {taskType} 任务: {self.name}"
         logger.info(f"   ★  {tip}")
+
+        # SQL 默认值已移出包内（硬约束 C7）：缺配置在执行期报错给指引，纯打印路径不受影响（硬约束 C8）
+        if taskType == "SQL" and self.operation in ("新增", "更新"):
+            task_params = self.definition.get("taskParams") or {}
+            missing = [k for k in ("datasource", "sql") if not task_params.get(k)]
+            if missing:
+                raise ValueError(
+                    f"SQL 任务缺少默认配置: {'、'.join(missing)}。请在工作区配置里设置"
+                    " sql_datasource_map_key（默认数据源）与 sql_task_path（默认脚本路径），"
+                    "或在 YAML 里显式给出 taskParams.datasource / taskParams.sql 后重试。\n"
+                    f"配置文件: {settings_path()}"
+                )
 
         try:
             resp = None

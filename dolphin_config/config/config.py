@@ -1,7 +1,9 @@
+import copy
 import json
 import os
 
 from dolphin_config.config.logger import get_logger
+from dolphin_config.config.settings import get_setting
 
 logger = get_logger(__name__)
 
@@ -56,11 +58,33 @@ DEFAULT_TASK_PARAMS = {
         "failRetryInterval": 1,
         "taskParams": {
             "sqlType": "1",
-            "datasource": "${api.get_map_code('datasource_map', 'DW_doris_RW-dwetl')}",
-            "sql": "@code/database/dwm_doris/4initial_dml/${name}.sql",
+            # datasource / sql 不再内置默认值（包不含实例化内容，硬约束 C7）：
+            # 由 get_task_default_params 按工作区配置 sql_datasource_map_key / sql_task_path 注入。
         },
     },
 }
+
+
+def get_task_default_params(task_type):
+    """取任务类型的默认参数；SQL 的数据源与脚本路径按工作区配置注入（硬约束 C10 分层）。
+
+    读取的是 settings 两层（模块默认值 → settings.json），在合并期（运行时）取值，
+    不在 import 期触发校验（硬约束 C8）。留空的键不注入 —— 缺配置由执行路径
+    （Task.process）报错给指引，纯打印路径不受影响。
+    """
+    defaults = copy.deepcopy(DEFAULT_TASK_PARAMS.get(task_type, {}))
+    if task_type == "SQL":
+        map_key = get_setting("sql_datasource_map_key")
+        if map_key:
+            defaults.setdefault("taskParams", {})
+            defaults["taskParams"]["datasource"] = (
+                "${api.get_map_code('datasource_map', '%s')}" % map_key
+            )
+        sql_path = get_setting("sql_task_path")
+        if sql_path:
+            defaults.setdefault("taskParams", {})
+            defaults["taskParams"]["sql"] = sql_path
+    return defaults
 
 
 # Dolphin 环境配置**骨架**（不含动态加载的 project_map 和 datasource_map）

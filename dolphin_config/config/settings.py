@@ -38,6 +38,9 @@ SETTINGS_DEFAULTS = {
     "user_email_domain": "@example.invalid",  # RFC 保留的不可投递域名（安全占位，不是实例值）
     "change_dir": "变更管理",  # 变更目录名（仓库目录布局约定）
     "log_level": "INFO",  # 日志级别（**只认配置**；不再读环境变量 LOG_LEVEL）
+    # ── SQL 任务默认值（原包内默认已移除：包不含实例化内容，硬约束 C7）──
+    "sql_datasource_map_key": "",  # SQL 任务默认数据源在 datasource_map 里的键名；留空 = SQL 任务必须显式配置
+    "sql_task_path": "",  # SQL 任务默认 `@` 文件引用路径（支持 ${name} 等占位符）；留空 = SQL 任务必须显式配置
     # ── 目录覆盖（相对 base 或绝对路径；空 = 用 paths.SUBDIRS 的默认名）──
     "paths": {},
 }

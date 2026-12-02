@@ -93,6 +93,8 @@ dolphin-export-maps -e dev
     "change_dir": "变更管理",
     "tenant_code": "",
     "user_email_domain": "@example.invalid",
+    "sql_datasource_map_key": "",
+    "sql_task_path": "",
     "log_level": "INFO",
     "paths": {}
 }
@@ -105,8 +107,15 @@ dolphin-export-maps -e dev
 | `tenant_code` | `""` | 多租户平台可指定租户；留空时尝试按唯一租户自动判定 |
 | `default_user_password` | `""` | 创建用户时使用的默认密码；为空时需显式提供 `--password` |
 | `user_email_domain` | `@example.invalid` | 新用户邮箱域名占位值 |
+| `sql_datasource_map_key` | `""` | SQL 任务默认数据源在 `datasource_map` 里的键名（如 `DW_doris_RW-dwetl`）；留空时 SQL 任务须在 YAML 显式配置 |
+| `sql_task_path` | `""` | SQL 任务默认 `@` 文件引用路径（支持 `${name}` 等占位符）；留空时 SQL 任务须在 YAML 显式配置 |
 | `log_level` | `INFO` | 日志级别 |
 | `paths` | `{}` | 覆盖运行根中的目录；支持 `logs_dir`、`template_dir`、`output_dir` |
+
+> **提示（SQL 任务默认值已移出包内）**：包不再内置默认数据源与脚本路径（不含实例化内容）。
+> 用到 SQL 任务时请在 `settings.json` 配置 `sql_datasource_map_key` / `sql_task_path`（合并优先级
+> 模板 < 配置 < YAML 显式值，YAML 仍可逐任务覆盖），或直接在 YAML 里写 `taskParams.datasource` /
+> `taskParams.sql`。两者都缺时，执行（带 `--env`）会在任务处理时报错给指引；纯打印不受影响。
 
 ### 租户
 

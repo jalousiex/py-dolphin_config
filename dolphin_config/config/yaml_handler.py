@@ -7,7 +7,7 @@ import yaml
 from dolphin_config.api.project import Project
 from dolphin_config.api.task import Task
 from dolphin_config.api.workflow import Workflow
-from dolphin_config.config.config import DEFAULT_TASK_PARAMS, DEFAULT_WORKFLOW_PARAMS
+from dolphin_config.config.config import DEFAULT_WORKFLOW_PARAMS, get_task_default_params
 from dolphin_config.config.logger import get_logger
 from dolphin_config.config.settings import get_path
 from dolphin_config.utils.dict_tools import deep_merge_dicts
@@ -146,7 +146,7 @@ def load_project_tree(yaml_path, api, code_dir):
                 # YAML参数>配置参数>模板参数
                 definition_merged = merge_with_template(
                     task.get("params", {}),
-                    DEFAULT_TASK_PARAMS.get(taskType, {}),
+                    get_task_default_params(taskType),
                     get_template("task", taskType),
                 )
                 # 参数净化

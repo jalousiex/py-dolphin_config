@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dolphin-config"
-version = "0.1.1"
+version = "0.1.2"
 description = "DolphinScheduler 调度对象批量管理：按 YAML 配置管理项目 / 工作流 / 任务"
 readme = "README.md"
 license = "MIT"
